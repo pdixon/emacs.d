@@ -870,10 +870,6 @@ point reaches the beginning or end of the buffer, stop there."
   :ensure t
   :mode ("PKGBUILD\\'" . pkgbuild-mode))
 
-(use-package dummy-h-mode
-  :load-path "vendor/dummy-h-mode"
-  :mode ("\\.h$" . dummy-h-mode))
-
 (use-package cc-mode
   :defer t
   :bind (:map c-mode-base-map
