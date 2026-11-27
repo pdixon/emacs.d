@@ -421,6 +421,9 @@ point reaches the beginning or end of the buffer, stop there."
   (mouse-wheel-tilt-scroll t)
   (mouse-wheel-flip-direction t))
 
+(use-package mouse
+  :hook (after-init-hook . context-menu-mode))
+
 (use-package color-theme-sanityinc-tomorrow
   :ensure t
   :config
