@@ -926,19 +926,7 @@ point reaches the beginning or end of the buffer, stop there."
       (c-offsets-alist . ((case-label . 0)
                           (innamespace . 0)))))
   (c-add-style "my-obj-c" my-obj-c-style)
-
-  ;; Customizations for all modes in CC Mode.
-  (defun my-c-mode-common-hook ()
-    (c-set-style "my-obj-c")
-    (setq ff-always-in-other-window nil))
-
-  (add-hook 'c-mode-common-hook #'my-c-mode-common-hook)
-
-  (defun pd/objc-ff-setup-hook ()
-    (set (make-local-variable 'cc-other-file-alist)
-         '(("\\.m\\'" (".h")) ("\\.h\\'" (".m" ".c" ".cpp")))))
-
-  (add-hook 'objc-mode-hook #'pd/objc-ff-setup-hook))
+  (c-set-style "my-obj-c"))
 
 (use-package compile
   :defer t
