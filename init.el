@@ -818,12 +818,8 @@ point reaches the beginning or end of the buffer, stop there."
   :ensure t
   :commands (yas-expand yas-hippie-try-expand)
   :mode ("/\\.emacs\\.d/snippets/" . snippet-mode)
-  :hook ((text-mode-hook prog-mode-hook)  . yas-minor-mode)
-  :config
-  (setq yas-verbosity 1)
-  (setq yas-snippet-dirs (list (concat user-emacs-directory "snippets")))
-  (setq yas-prompt-functions '(yas-ido-prompt yas-complete-prompt))
-  (yas-reload-all))
+  :hook (((text-mode-hook prog-mode-hook)  . yas-minor-mode)
+         (after-init-hook . yas-reload-all)))
 
 (use-package hippie-exp
   :defer t
