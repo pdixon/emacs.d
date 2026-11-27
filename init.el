@@ -808,9 +808,11 @@ point reaches the beginning or end of the buffer, stop there."
          ("\\.bib\\'". bibtex-mode)))
 
 (use-package ghostel
-  :ensure t)
+  :ensure t
+  :defer t)
 
-(use-package ghostel-project)
+(use-package ghostel-project
+  :defer t)
 
 (use-package yasnippet
   :ensure t
