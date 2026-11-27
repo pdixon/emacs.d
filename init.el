@@ -1088,10 +1088,6 @@ point reaches the beginning or end of the buffer, stop there."
   :ensure t
   :hook ((sql-mode-hook . sqlind-minor-mode)))
 
-(use-package docker-compose-mode
-  :defer t
-  :ensure t)
-
 (use-package pinboard
   :ensure t
   :defer t)
