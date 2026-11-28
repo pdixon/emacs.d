@@ -826,38 +826,21 @@ point reaches the beginning or end of the buffer, stop there."
 
 (use-package autoinsert
   :defer t
-  :init
-  (add-hook 'find-file-hooks 'auto-insert)
+  :hook ((find-file-hook . auto-insert))
+  :custom
+  (auto-insert-directory (expand-file-name "mytemplates" user-emacs-directory))
+  (auto-insert-query nil)
+  (auto-insert-alist '(("\\.el\\'" . ["template.el" pd-expand-buffer])
+                       ("setup.py\\'" . ["template-setup.py" pd-expand-buffer])
+                       ("\\.markdown\\'" . ["post.markdown" pd-expand-buffer])
+                       ("\\.mdwn\\'" .["template.mdwn" pd-expand-buffer])
+                       ("\\.m\\'" . ["template.m" pd-expand-buffer])
+                       ("\\.org\\'" . ["template.org" pd-expand-buffer])
+                       ("\\.cpp\\'" . ["template.cpp" pd-expand-buffer])))
   :config
   (defun pd-expand-buffer ()
     "Expand buffer in place as a yasnippet."
-    (yas-expand-snippet (buffer-string) (point-min) (point-max)))
-
-  (setq auto-insert-directory (concat user-emacs-directory "mytemplates/")
-        auto-insert-query nil
-        auto-insert-alist nil)
-
- (define-auto-insert "\\.el\\'"
-    ["template.el" pd-expand-buffer])
-
-  (define-auto-insert "setup.py\\'"
-    ["template-setup.py" pd-expand-buffer])
-
-  (define-auto-insert "\\.markdown\\'"
-    ["post.markdown" pd-expand-buffer])
-
-  (define-auto-insert "\\.mdwn\\'"
-    ["template.mdwn" pd-expand-buffer])
-
-  (define-auto-insert "\\.m\\'"
-    ["template.m" pd-expand-buffer])
-
-  (define-auto-insert "\\.org\\'"
-    ["template.org" pd-expand-buffer])
- 
-  (define-auto-insert "\\.cpp\\'"
-    ["template.cpp" pd-expand-buffer])
-  )
+    (yas-expand-snippet (buffer-string) (point-min) (point-max))))
 
 (use-package lua-mode
   :ensure t
