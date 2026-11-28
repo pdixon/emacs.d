@@ -615,6 +615,7 @@ point reaches the beginning or end of the buffer, stop there."
 
 (use-package files
   :defer t
+  :hook (after-save-hook . executable-make-buffer-file-executable-if-script-p)
   :config
   (when-let* ((gls (and (eq system-type 'darwin) (executable-find "gls"))))
     (setq insert-directory-program gls))
@@ -623,9 +624,7 @@ point reaches the beginning or end of the buffer, stop there."
   (setq auto-save-file-name-transforms
         `((".*" ,temporary-file-directory t)))
   (setq backup-directory-alist `(("." . ,(expand-file-name
-                                          (concat user-emacs-directory "backups")))))
-  (add-hook 'after-save-hook
-          'executable-make-buffer-file-executable-if-script-p))
+                                          (concat user-emacs-directory "backups"))))))
 
 (use-package dired
   :defer t
@@ -689,8 +688,8 @@ point reaches the beginning or end of the buffer, stop there."
 
 (use-package hl-todo
   :ensure t
-  :init (add-hook 'flymake-diagnostic-functions #'hl-todo-flymake)
-  :hook (prog-mode-hook . hl-todo-mode))
+  :hook ((prog-mode-hook . hl-todo-mode)
+         (flymake-diagnostic-functions . hl-todo-mode)))
 
 (use-package magit
   :ensure t
@@ -751,7 +750,7 @@ point reaches the beginning or end of the buffer, stop there."
   :bind (:map paredit-mode-map
          ("M-s" . nil)
          ("M-?" . nil))
-  :hook (emacs-lisp-mode . enable-paredit-mode))
+  :hook (emacs-lisp-mode-hook . enable-paredit-mode))
 
 (use-package hexl-mode
   :mode (("\\.exe\\'" . hexl-mode)
@@ -854,11 +853,11 @@ point reaches the beginning or end of the buffer, stop there."
   :mode ("\\.py\\'" . python-mode)
   :interpreter (("python" . python-mode)
                 ("python3" . python-mode))
+  :hook (python-mode-hook . pd-python-mode-hook)
   :config
   (defun pd-python-mode-hook ()
     (electric-indent-mode -1)) ;; This isn't useful in python
-
-  (add-hook 'python-mode-hook #'pd-python-mode-hook))
+)
 
 (use-package wizard-db
   :mode ("\\.xmd\\'" . wizard-db-mode))
@@ -891,11 +890,11 @@ point reaches the beginning or end of the buffer, stop there."
 
 (use-package compile
   :defer t
-  :hook (compilation-filter-hook . ansi-color-compilation-filter)
+  :hook ((compilation-filter-hook . ansi-color-compilation-filter)
+         (compilation-mode-hook . pd/compilation-hook))
   :config
   (defun pd/compilation-hook ()
-    (setq truncate-lines t))
-  (add-hook 'compilation-mode-hook #'pd/compilation-hook))
+    (setq truncate-lines t)))
 
 (use-package eldoc
   :defer t
@@ -989,7 +988,8 @@ point reaches the beginning or end of the buffer, stop there."
          (python-mode-hook . eglot-ensure)
          (swift-ts-mode-hook . eglot-ensure)
          (eglot-managed-mode-hook . eglot-inlay-hints-mode)
-         (eglot-managed-mode-hook . flymake-mode))
+         (eglot-managed-mode-hook . flymake-mode)
+         (flymake-diagnostic-functions . eglot-flymake-backend))
   :custom
   (eglot-code-action-indicator "α")
   (eglot-strict-mode nil)
@@ -999,8 +999,6 @@ point reaches the beginning or end of the buffer, stop there."
   ;; Since I want to have multiple flymake back ends I don't want the automatic
   ;; flymake setup
   (add-to-list 'eglot-stay-out-of 'flymake)
-
-  (add-hook 'flymake-diagnostic-functions 'eglot-flymake-backend)
   (add-to-list 'eglot-server-programs '((swift-mode swift-ts-mode) "sourcekit-lsp"))
   (add-to-list 'eglot-server-programs '((obj-c-mode) "clangd")))
 
