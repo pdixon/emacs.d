@@ -471,10 +471,6 @@ point reaches the beginning or end of the buffer, stop there."
   :defer t
   :ensure t)
 
-(use-package ibuffer-vc
-  :defer t
-  :ensure t)
-
 (use-package isearch
   :defer t
   :custom (isearch-lazy-count t))
@@ -588,42 +584,26 @@ point reaches the beginning or end of the buffer, stop there."
 
 (use-package ibuffer
   :defer t
-  :bind ("<f8>" . ibuffer)
-  :init
-  (defalias 'list-buffers 'ibuffer)
-  :config
-  (setq ibuffer-expert 1)
-  (setq ibuffer-show-empty-filter-groups nil)
+  :bind ("C-x C-b" . ibuffer)
+  :hook (ibuffer-hook . ibuffer-auto-mode)
+  :custom
+  (ibuffer-expert t)
+  (ibuffer-show-empty-filter-groups nil)
+  (ibuffer-default-sorting-mode 'alphabetic)
+  (ibuffer-human-readable-size t)
+  (ibuffer-formats '((mark modified read-only locked vc-status-mini " "
+                           (name 18 18 :left :elide)
+                           " "
+                           (size 9 -1 :right)
+                           " "
+                           (mode 16 16 :left :elide)
+                           " "
+                           filename-and-process))))
 
-  (add-hook 'ibuffer-hook
-            (lambda ()
-              (ibuffer-vc-set-filter-groups-by-vc-root)
-              (unless (eq ibuffer-sorting-mode 'alphabetic)
-                (ibuffer-do-sort-by-alphabetic))))
-
-    ;; Use human readable Size column instead of original one
-
-  (define-ibuffer-column size-h
-    (:name "Size" :inline t)
-    (cond
-     ((> (buffer-size) 1000000) (format "%7.1fM" (/ (buffer-size) 1000000.0)))
-     ((> (buffer-size) 1000) (format "%7.1fk" (/ (buffer-size) 1000.0)))
-     (t (format "%8d" (buffer-size)))))
-
-    ;; Modify the default ibuffer-formats
-
-  (setq ibuffer-formats
-        '((mark modified read-only locked vc-status-mini " "
-                (name 18 18 :left :elide)
-                " "
-                (size-h 9 -1 :right)
-                " "
-                (mode 16 16 :left :elide)
-                " "
-                ;(vc-status 16 16 :left)
-                ;" "
-                filename-and-process
-                ))))
+(use-package ibuffer-vc
+  :ensure t
+  :after ibuffer
+  :hook (ibuffer-hook . ibuffer-vc-set-filter-groups-by-vc-root))
 
 (use-package uniquify
   :defer t
