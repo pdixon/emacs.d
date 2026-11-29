@@ -45,6 +45,9 @@
 
 (setq package-enable-at-startup nil)
 (setq package-selected-packages nil)
+(setq package-native-compile t)
+
+(setq native-comp-async-report-warnings-errors 'silent)
 
 (defun display-startup-time ()
   "Display the startup time and number of garbage collections."
