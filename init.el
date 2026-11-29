@@ -99,12 +99,11 @@
 
 (message "Package Config...done (%.3fs)" (time-to-seconds (time-since before-init-time)))
 
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(show-paren-mode 1)
-(auto-compression-mode t)
-(tooltip-mode -1)
-(blink-cursor-mode -1)
+(setopt tool-bar-mode nil)
+(setopt scroll-bar-mode nil)
+(setopt tooltip-mode nil)
+(setopt blink-cursor-mode nil)
+
 (unless (eq system-type 'darwin)
   (menu-bar-mode -1))
 
@@ -612,6 +611,12 @@ point reaches the beginning or end of the buffer, stop there."
   (uniquify-separator "/")
   (uniquify-after-kill-buffer-p t)
   (uniquify-ignore-buffers-re "^\\*"))
+
+(use-package paren
+  :hook (after-init-hook . show-paren-mode))
+
+(use-package jka-compr
+  :hook (after-init-hook . auto-compression-mode))
 
 (use-package files
   :defer t

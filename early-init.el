@@ -49,6 +49,8 @@
 
 (setq native-comp-async-report-warnings-errors 'silent)
 
+(push '(tool-bar-lines . 0) default-frame-alist)
+
 (defun display-startup-time ()
   "Display the startup time and number of garbage collections."
   (message "Emacs init loaded in %.3f seconds (time to emacs-startup-hook: %.3fs) with %d garbage collections."
