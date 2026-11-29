@@ -1022,6 +1022,7 @@ point reaches the beginning or end of the buffer, stop there."
                  :program dape-find-file)))
 
 (use-package breadcrumb
+  :ensure t
   :defer t
   :hook (after-init-hook . breadcrumb-mode))
 
