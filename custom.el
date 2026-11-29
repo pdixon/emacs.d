@@ -6,8 +6,6 @@
  ;; If there is more than one, they won't work right.
  '(ns-pop-up-frames nil)
  '(ns-use-srgb-colorspace t)
- '(package-vc-selected-packages
-   '((dape :url "https://github.com/svaante/dape" :branch "master")))
  '(safe-local-variable-values
    '((emacs-lisp-docstring-fill-column . 75)
      (user-mail-address . "pdixon@dynamiccontrols.com")
