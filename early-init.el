@@ -48,6 +48,7 @@
 (setq package-native-compile t)
 
 (setq native-comp-async-report-warnings-errors 'silent)
+(setq warning-minimum-level :error)
 
 (push '(tool-bar-lines . 0) default-frame-alist)
 
